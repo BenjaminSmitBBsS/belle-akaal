@@ -6,8 +6,19 @@ const rawHtml = fs.readFileSync(
   'utf-8'
 );
 
+const headMatch = rawHtml.match(/<head[^>]*>([\s\S]*)<\/head>/i);
 const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
-const content = bodyMatch ? bodyMatch[1] : rawHtml;
+
+const headContent = headMatch ? headMatch[1] : '';
+const bodyContent = bodyMatch ? bodyMatch[1] : rawHtml;
 ---
 
-<Fragment set:html={content} />
+<!doctype html>
+<html lang="nl" class="scroll-smooth">
+  <head>
+    <Fragment set:html={headContent} />
+  </head>
+  <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-purple-900 selection:text-white">
+    <Fragment set:html={bodyContent} />
+  </body>
+</html>
