@@ -1,0 +1,24 @@
+---
+import fs from 'node:fs';
+
+const rawHtml = fs.readFileSync(
+  new URL('../../belle_akaal_the_good_witch.html', import.meta.url),
+  'utf-8'
+);
+
+const headMatch = rawHtml.match(/<head[^>]*>([\s\S]*)<\/head>/i);
+const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+
+const headContent = headMatch ? headMatch[1] : '';
+const bodyContent = bodyMatch ? bodyMatch[1] : rawHtml;
+---
+
+<!doctype html>
+<html lang="nl" class="scroll-smooth">
+  <head>
+    <Fragment set:html={headContent} />
+  </head>
+  <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-purple-900 selection:text-white">
+    <Fragment set:html={bodyContent} />
+  </body>
+</html>
